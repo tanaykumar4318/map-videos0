@@ -16,6 +16,10 @@ on:
       - ".github/workflows/finn-maps.yml"
   workflow_dispatch:
 
+concurrency:
+  group: finn-maps-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -40,7 +44,7 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install numpy scipy Pillow soundfile edge-tts
 
-      - name: Locate studio files and run pipeline
+      - name: Locate studio files, tune speed, and run pipeline
         run: |
           set -e
           if [ -f "fetch_tiles.py" ]; then
@@ -60,11 +64,15 @@ jobs:
           echo "Using studio directory: $WORK_DIR"
           cd "$WORK_DIR"
 
+          sed -i 's/> 144 and zoom > 2:/> 49 and zoom > 2:/g' fetch_tiles.py
+          sed -i 's/width="1440" height="2560"/width="720" height="1280"/g' geo_studio.html
+          sed -i 's/setPixelRatio(2)/setPixelRatio(1)/g' geo_studio.html
+
           python3 fetch_tiles.py --topic topic.json --force
           python3 mix_audio.py --script script.txt --cues cues.json --mood upbeat --out out/mix.wav
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/mix.wav)
-          node render_geo.mjs --preview --duration "$DUR" --out out/check.jpg
           node render_geo.mjs --html geo_studio.html --audio out/mix.wav --duration "$DUR" --fps 30 --out out/final.mp4
+          node render_geo.mjs --preview --duration "$DUR" --out out/check.jpg
 
       - name: Upload artifacts
         if: always()
