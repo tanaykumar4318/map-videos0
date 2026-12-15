@@ -1,0 +1,60 @@
+name: Finn Maps Reel
+
+on:
+  push:
+    paths:
+      - "script.txt"
+      - "cues.json"
+      - "words.json"
+      - "geo_studio.html"
+      - "mix_audio.py"
+      - "fetch_tiles.py"
+      - "render_geo.mjs"
+      - "geo.json"
+      - ".github/workflows/finn-maps.yml"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Chrome, FFmpeg, fonts, and Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget ffmpeg fonts-noto-color-emoji
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb || true
+          rm -f google-chrome-stable_current_amd64.deb
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt
+
+      - name: Fetch satellite & bathymetry tiles
+        run: |
+          python3 fetch_tiles.py --region="-72,34,-122,-18" --zoom 4
+
+      - name: Generate voiceover + words.json + mix
+        run: |
+          python3 mix_audio.py --script script.txt --cues cues.json --mood upbeat --out out/mix.wav
+
+      - name: Render preview strip & final MP4
+        run: |
+          node render_geo.mjs --preview --duration 45 --out out/check.jpg
+          node render_geo.mjs --html geo_studio.html --audio out/mix.wav --duration 45 --fps 30 --out out/final.mp4
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: finn-maps-output
+          path: |
+            out/check.jpg
+            out/final.mp4
