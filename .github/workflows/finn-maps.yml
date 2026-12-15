@@ -36,7 +36,7 @@ jobs:
           sudo apt-get install -y ./google-chrome-stable_current_amd64.deb || true
           rm -f google-chrome-stable_current_amd64.deb
           python3 -m pip install --upgrade pip
-          python3 -m pip install -r requirements.txt
+          python3 -m pip install numpy scipy Pillow soundfile edge-tts
 
       - name: Fetch satellite & bathymetry tiles
         run: |
