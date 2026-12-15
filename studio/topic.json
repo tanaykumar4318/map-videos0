@@ -1,75 +1,75 @@
 {
-  "title": "Suez Canal & Cape of Good Hope Detour",
-  "region": "-38,48,-18,75",
+  "title": "Panama Canal: The 85-Foot Ship Elevator & Cape Horn Detour",
+  "region": "-58,28,-98,-52",
   "regionZoom": 5,
   "layouts": ["satellite", "dark", "street"],
   "streetInset": {
-    "lat": 30.5852,
-    "lon": 32.2654,
-    "zoom": 15,
-    "label": "ISMAILIA BOTTLENECK • 205M WIDE"
+    "lat": 8.9967,
+    "lon": -79.5914,
+    "zoom": 16,
+    "label": "MIRAFLORES LOCKS • 85 FT LIFT"
   },
   "brollQueries": [
-    "Suez Canal container ship",
-    "Ever Given Suez Canal",
-    "Container ship ocean freight",
-    "Port Said Suez Canal aerial"
+    "Panama Canal Miraflores locks ship",
+    "Container ship Panama Canal",
+    "Gatun Locks Panama Canal",
+    "Cape Horn rough sea ship"
   ],
   "camera": {
-    "start": { "lon": 24.0, "lat": 24.0, "span": 54.0, "layout": "satellite" },
-    "focus": { "lon": 32.3, "lat": 30.5, "span": 14.0, "layout": "satellite" },
-    "streetZoom": { "lon": 32.2654, "lat": 30.5852, "span": 0.14, "layout": "satellite" },
-    "tactical": { "lon": 34.0, "lat": 26.5, "span": 26.0, "layout": "dark" },
-    "detour": { "lon": 19.0, "lat": -8.0, "span": 82.0, "layout": "street" }
+    "start": { "lon": -78.0, "lat": 8.0, "span": 46.0, "layout": "satellite" },
+    "focus": { "lon": -79.7, "lat": 9.1, "span": 8.5, "layout": "satellite" },
+    "streetZoom": { "lon": -79.5914, "lat": 8.9967, "span": 0.08, "layout": "satellite" },
+    "tactical": { "lon": -79.5, "lat": 9.0, "span": 24.0, "layout": "dark" },
+    "detour": { "lon": -72.0, "lat": -24.0, "span": 86.0, "layout": "street" }
   },
   "bridge": {
-    "p1": [32.2, 31.3],
-    "p2": [32.6, 29.8],
-    "title": "Suez Canal",
-    "dimLine1": "120 mi",
-    "dimLine2": "(193 km)"
+    "p1": [-79.92, 9.35],
+    "p2": [-79.55, 8.95],
+    "title": "Panama Canal",
+    "dimLine1": "50 mi",
+    "dimLine2": "(82 km)"
   },
   "primaryBadge": {
-    "pos": [32.3, 30.5],
+    "pos": [-79.75, 9.15],
     "symbol": "warning",
-    "label": "12% GLOBAL TRADE",
+    "label": "5% GLOBAL TRADE",
     "color": "#ff2838"
   },
   "streetPin": {
-    "pos": [32.2654, 30.5852],
+    "pos": [-79.5914, 8.9967],
     "symbol": "anchor",
-    "label": "CANAL CHANNEL",
+    "label": "85 FT SHIP LIFT",
     "color": "#38bdf8"
   },
   "detourBadge": {
-    "blockPos": [32.3, 30.5],
-    "blockLabel": "BLOCKED",
-    "targetPos": [18.5, -34.5],
-    "targetLabel": "+14 DAYS DETOUR",
-    "tickerTitle": "CAPE OF GOOD HOPE REROUTE",
-    "tickerMax": 4300,
+    "blockPos": [-79.75, 9.15],
+    "blockLabel": "DROUGHT SLASH",
+    "targetPos": [-67.27, -55.98],
+    "targetLabel": "CAPE HORN STORMS",
+    "tickerTitle": "SOUTH AMERICA DETOUR",
+    "tickerMax": 8000,
     "tickerFormat": "+{val} MILES ADDED"
   },
-  "highlightCountries": ["Egypt", "Saudi Arabia"],
-  "detourCountries": ["South Africa"],
+  "highlightCountries": ["Panama", "Colombia", "Costa Rica"],
+  "detourCountries": ["Chile", "Argentina"],
   "globe": {
-    "startLon": 18,
-    "endLon": 38,
-    "startLat": 18,
-    "endLat": 28,
-    "band1": { "latMin": 28, "latMax": 33, "label": "30°N SUEZ LINK", "color": "#38bdf8" },
-    "band2": { "latMin": -36, "latMax": -32, "label": "34°S CAPE DETOUR", "color": "#ff2838" },
-    "quote1": "“Opened in 1869: 120 miles long.”",
-    "quote2": "“Saves 4,300 miles around Africa.”",
-    "attrib": "SUEZ MARITIME CORRIDOR"
+    "startLon": -88,
+    "endLon": -68,
+    "startLat": 14,
+    "endLat": -12,
+    "band1": { "latMin": 7, "latMax": 11, "label": "9°N PANAMA SHORTCUT", "color": "#38bdf8" },
+    "band2": { "latMin": -57, "latMax": -53, "label": "56°S CAPE HORN", "color": "#ff2838" },
+    "quote1": "“Lifts ships 85 ft via freshwater.”",
+    "quote2": "“Saves 8,000 miles around Cape Horn.”",
+    "attrib": "PANAMA MARITIME CORRIDOR"
   },
   "primaryLanes": [
-    [[4, 38], [18, 34], [32.3, 30.5], [36, 22], [44, 12], [62, 12], [82, 6]],
-    [[-5, 36], [14, 33], [32.3, 30.5], [38, 19], [46, 11], [68, 10], [92, 5]],
-    [[2, 41], [20, 35], [32.3, 30.5], [35, 25], [43, 13], [58, 14], [76, 8]]
+    [[-64, 18], [-74, 13], [-79.75, 9.15], [-84, 5], [-92, 10], [-96, 16]],
+    [[-58, 22], [-72, 15], [-79.75, 9.15], [-82, 2], [-88, -6], [-94, -14]],
+    [[-68, 25], [-76, 17], [-79.75, 9.15], [-86, 8], [-94, 14], [-97, 20]]
   ],
   "detourLanes": [
-    [[4, 38], [-8, 22], [-14, 4], [-6, -24], [18.5, -35.5], [36, -28], [56, -12], [78, 6]],
-    [[-5, 36], [-15, 16], [-18, -6], [-2, -30], [18.5, -36.5], [42, -26], [64, -8], [88, 5]]
+    [[-64, 18], [-48, 4], [-34, -8], [-42, -26], [-56, -42], [-67.5, -57.0], [-78, -44], [-84, -18], [-92, 10]],
+    [[-58, 22], [-44, 6], [-32, -10], [-40, -28], [-54, -44], [-67.5, -58.0], [-80, -42], [-86, -14], [-94, 14]]
   ]
 }
