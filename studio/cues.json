@@ -1,11 +1,17 @@
 [
-  {"type": "laser", "at": 0.4, "dur": 0.55, "gain": 0.13},
-  {"type": "pop", "at": 1.6, "pitch": 620, "gain": 0.13, "pan": -0.25},
-  {"type": "thump", "at": 4.8, "gain": 0.15, "freq": 55},
-  {"type": "whip", "at": 9.2, "dur": 0.32, "gain": 0.17, "pan": 1},
-  {"type": "pop", "at": 14.5, "pitch": 680, "gain": 0.12, "pan": 0.2},
-  {"type": "slam", "at": 21.0, "gain": 0.23, "pan": 0.0},
-  {"type": "rush", "at": 22.4, "dur": 0.75, "gain": 0.13, "pan": -0.5},
-  {"type": "thump", "at": 31.0, "gain": 0.16, "freq": 50},
-  {"type": "pop", "at": 38.5, "pitch": 740, "gain": 0.13, "pan": 0.3}
+  {"type": "laser", "at": 0.45, "dur": 0.65, "gain": 0.13},
+  {"type": "pop", "at": 1.6, "pitch": 610, "gain": 0.14},
+  {"type": "rush", "at": 4.2, "dur": 0.60, "gain": 0.11, "pan": 1},
+  {"type": "thump", "at": 6.8, "gain": 0.15, "freq": 55},
+  {"type": "pop", "at": 8.4, "pitch": 690, "gain": 0.13},
+  {"type": "whip", "at": 12.0, "dur": 0.34, "gain": 0.18, "pan": 1},
+  {"type": "storm", "at": 12.2, "dur": 3.8, "gain": 0.13},
+  {"type": "whip", "at": 16.2, "dur": 0.35, "gain": 0.19, "pan": -1},
+  {"type": "pop", "at": 21.5, "pitch": 660, "gain": 0.13, "pan": -0.3},
+  {"type": "whip", "at": 26.2, "dur": 0.34, "gain": 0.18, "pan": 1},
+  {"type": "pop", "at": 28.0, "pitch": 720, "gain": 0.12, "pan": 0.3},
+  {"type": "slam", "at": 35.6, "gain": 0.24},
+  {"type": "rush", "at": 37.2, "dur": 1.0, "gain": 0.13, "pan": -1},
+  {"type": "thump", "at": 44.5, "gain": 0.16, "freq": 50},
+  {"type": "pop", "at": 51.0, "pitch": 760, "gain": 0.14}
 ]
