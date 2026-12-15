@@ -102,6 +102,9 @@ const chrome = spawn(
     '--disable-setuid-sandbox',
     '--disable-dev-shm-usage',
     '--enable-webgl',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader',
     '--ignore-gpu-blocklist',
     '--hide-scrollbars',
     '--mute-audio',
@@ -204,7 +207,6 @@ try {
 
   await cdp.send('Page.navigate', { url });
 
-  // Wait for window.__READY === true
   const t0 = Date.now();
   while (Date.now() - t0 < 25000) {
     const ready = await cdp.eval('Boolean(window.__READY)');
@@ -216,7 +218,6 @@ try {
   }
 
   if (PREVIEW) {
-    // Capture 12 evenly spaced timestamps into a 4x3 QA strip
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'finn-maps-prev-'));
     const count = 12;
     for (let i = 0; i < count; i++) {
