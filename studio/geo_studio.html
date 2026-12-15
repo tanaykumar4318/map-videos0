@@ -21,7 +21,7 @@
 
   const W = 720, H = 1280;
   const params = new URLSearchParams(location.search);
-  const DUR = parseFloat(params.get('dur') || '26.0') || 26.0;
+  const DUR = parseFloat(params.get('dur') || '48.0') || 48.0;
 
   const glCanvas = document.getElementById('gl');
   const hudCanvas = document.getElementById('hud');
@@ -243,7 +243,7 @@
         ctx.moveTo(-s, -s); ctx.lineTo(s, s);
         ctx.moveTo(s, -s); ctx.lineTo(-s, s);
         ctx.stroke();
-      } else if (icon === 'skull') {
+      } else {
         ctx.fillStyle = '#ffffff';
         ctx.font = `900 ${Math.round(radius * 0.85)}px "Plus Jakarta Sans", Arial, sans-serif`;
         ctx.textAlign = 'center';
@@ -275,7 +275,7 @@
       ctx.globalAlpha = clamp(prog, 0, 1);
       ctx.shadowColor = color;
       ctx.shadowBlur = 24;
-      const bw = Math.max(36, len * 0.45);
+      const bw = Math.max(32, len * 0.45);
       ctx.fillStyle = 'rgba(95, 245, 255, 0.45)';
       ctx.fillRect(-len * 0.5 * prog, -bw / 2, len * prog, bw);
       ctx.restore();
@@ -284,7 +284,7 @@
         ctx.save();
         ctx.translate(midX, midY - 46);
         ctx.globalAlpha = clamp(prog * 1.3, 0, 1);
-        this.drawShadowText(ctx, title, 0, 0, '900 44px "Plus Jakarta Sans", Arial, sans-serif', '#ffffff', 'center', 8);
+        this.drawShadowText(ctx, title, 0, 0, '900 42px "Plus Jakarta Sans", Arial, sans-serif', '#ffffff', 'center', 8);
         ctx.restore();
       }
     },
@@ -333,6 +333,28 @@
         ctx.arc(pp[0], pp[1], 3.8, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
+    },
+
+    sailorCameo(ctx, cameoImg, prog, t, quoteLine1, quoteLine2, attrib) {
+      if (prog <= 0.01) return;
+      const p = easeBack(0, 0.72, prog);
+      ctx.save();
+      ctx.globalAlpha = clamp(prog * 1.4, 0, 1);
+      ctx.translate(W / 2, 922 + (1 - p) * 44);
+      ctx.fillStyle = 'rgba(8, 18, 28, 0.80)';
+      ctx.strokeStyle = 'rgba(255, 168, 52, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+      ctx.shadowBlur = 24;
+      ctx.beginPath();
+      ctx.roundRect(-265, -52, 530, 104, 16);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      this.drawShadowText(ctx, quoteLine1, 0, -20, '800 24px "Plus Jakarta Sans", Arial, sans-serif', '#ffffff', 'center', 0);
+      this.drawShadowText(ctx, quoteLine2, 0, 10, '800 24px "Plus Jakarta Sans", Arial, sans-serif', '#ffb347', 'center', 0);
+      this.drawShadowText(ctx, attrib, 0, 36, '700 12px "Plus Jakarta Sans", Arial, sans-serif', '#94a3b8', 'center', 0);
       ctx.restore();
     },
 
@@ -427,39 +449,50 @@
   }
 
   let earthMerc = null, earthGlobe = null, regionImg = null, regionMeta = null;
-  let geoFeatures = null, captions = [];
+  let captions = [];
   const globe = new GlobeEngine(glCanvas);
 
-  const malaccaLanes = [
-    [[82, 6], [94, 5], [100.5, 2.6], [103.8, 1.3], [107, 4], [114, 14], [120, 22]],
-    [[76, 8], [92, 6], [100.8, 2.3], [103.8, 1.3], [108, 2], [115, 11], [121, 19]],
-    [[86, 4], [96, 5.5], [101.2, 2.0], [103.8, 1.3], [106, 6], [112, 16], [118, 23]],
+  const suezLanes = [
+    [[4, 38], [18, 34], [32.3, 30.5], [36, 22], [44, 12], [62, 12], [82, 6]],
+    [[-5, 36], [14, 33], [32.3, 30.5], [38, 19], [46, 11], [68, 10], [92, 5]],
+    [[2, 41], [20, 35], [32.3, 30.5], [35, 25], [43, 13], [58, 14], [76, 8]],
   ];
 
-  const lombokDetourLanes = [
-    [[82, 6], [92, -2], [104, -7], [115.6, -8.5], [119, -4], [118, 12], [120, 22]],
-    [[78, 5], [90, -4], [105, -8], [115.6, -8.5], [121, -5], [121, 10], [121, 19]],
+  const capeDetourLanes = [
+    [[4, 38], [-8, 22], [-14, 4], [-6, -24], [18.5, -35.5], [36, -28], [56, -12], [78, 6]],
+    [[-5, 36], [-15, 16], [-18, -6], [-2, -30], [18.5, -36.5], [42, -26], [64, -8], [88, 5]],
   ];
 
   function renderAt(t, opts = {}) {
-    const st = t;
+    const S = DUR / 48.0;
+    const st = t / S;
     ctx.clearRect(0, 0, W, H);
 
-    if (st >= 19.5 && st < 23.5) {
+    if (st >= 9.2 && st < 18.0) {
       GeoFX.drawStarrySpace(ctx, t);
-      const gt = st - 19.5;
+      const gt = st - 9.2;
       globe.drawLatitudeBands([
-        { latMin: -8, latMax: 12, color: '#20c954', alpha: 0.35 * smooth(0.2, 1.0, gt) },
+        { latMin: 28, latMax: 33, color: '#38bdf8', alpha: 0.42 * smooth(0.4, 1.5, gt) },
       ]);
-      if (globe.render(lerp(96, 112, gt / 4), lerp(8, 2, gt / 4), 5.35, 1)) {
+      if (globe.render(lerp(18, 34, smooth(0, 8.8, gt)), lerp(22, 28, smooth(0, 8.8, gt)), 5.35, 1)) {
         ctx.drawImage(glCanvas, 0, 0);
       }
+      const cardProg = smooth(1.2, 2.0, gt) * (1 - smooth(7.5, 8.3, gt));
+      GeoFX.sailorCameo(
+        ctx,
+        null,
+        cardProg,
+        t,
+        '“Opened in 1869: 120 miles long.”',
+        '“Links Mediterranean to Red Sea.”',
+        'SUEZ CORRIDOR'
+      );
     } else {
-      const z = smooth(0.2, 4.0, st);
-      const panDetour = smooth(15.0, 17.5, st);
-      const lon = lerp(96, 101.8, z) + lerp(0, 8, panDetour);
-      const lat = lerp(6, 2.4, z) - lerp(0, 5.5, panDetour);
-      const span = lerp(42, 16, z) + lerp(0, 14, panDetour);
+      const z = smooth(0.2, 4.5, st);
+      const panCape = smooth(21.5, 25.5, st);
+      const lon = lerp(24, 32.3, z) + lerp(0, -12, panCape);
+      const lat = lerp(22, 30.5, z) - lerp(0, 48, panCape);
+      const span = lerp(52, 18, z) + lerp(0, 58, panCape);
 
       const cam = makeCamera(lon, lat, span, 0);
       cam.drawMap(ctx, earthMerc, regionImg, regionMeta);
@@ -470,38 +503,39 @@
       ctx.fillStyle = vg;
       ctx.fillRect(0, 0, W, H);
 
-      GeoFX.shippingNetwork(ctx, cam.project, malaccaLanes, smooth(1.5, 5.0, st), t);
+      const laneProg = smooth(1.2, 5.5, st) * (1 - smooth(20.6, 21.3, st));
+      GeoFX.shippingNetwork(ctx, cam.project, suezLanes, laneProg, t);
 
-      const bridgeProg = smooth(2.5, 3.5, st) * (1 - smooth(10.6, 11.3, st));
-      GeoFX.straitBridge(ctx, cam.project(99.8, 3.6), cam.project(103.8, 1.3), 'Malacca Strait', bridgeProg);
+      const bridgeProg = smooth(2.2, 3.2, st) * (1 - smooth(8.6, 9.2, st));
+      GeoFX.straitBridge(ctx, cam.project(32.1, 31.2), cam.project(32.6, 29.9), 'Suez Canal', bridgeProg);
 
-      const badgeProg = smooth(0.5, 1.4, st) * (1 - smooth(10.6, 11.3, st));
-      GeoFX.dangerBadge(ctx, cam.project(101.6, 2.2), {
+      const badgeProg = smooth(0.5, 1.4, st) * (1 - smooth(8.6, 9.2, st));
+      GeoFX.dangerBadge(ctx, cam.project(32.3, 30.5), {
         icon: 'skull',
-        label: 'CHOKEPOINT',
+        label: '12% GLOBAL TRADE',
         color: '#ff2838',
         radius: 82,
         prog: badgeProg,
         pulse: t,
       });
 
-      const xProg = smooth(14.5, 15.2, st);
+      const xProg = smooth(20.8, 21.5, st);
       if (xProg > 0.01) {
-        GeoFX.dangerBadge(ctx, cam.project(103.8, 1.3), {
+        GeoFX.dangerBadge(ctx, cam.project(32.3, 30.5), {
           icon: 'x',
           label: 'BLOCKED',
           color: '#ff2233',
-          radius: 56,
+          radius: 54,
           prog: xProg,
           pulse: t,
         });
-        GeoFX.shippingNetwork(ctx, cam.project, lombokDetourLanes, smooth(15.2, 19.2, st), t, '#fff6f6', '#ff8090');
+        GeoFX.shippingNetwork(ctx, cam.project, capeDetourLanes, smooth(21.8, 36.0, st), t, '#fff6f6', '#ff8090');
       }
     }
 
     const whip = Math.max(
-      Math.exp(-Math.pow((st - 11.2) / 0.22, 2)),
-      Math.exp(-Math.pow((st - 19.5) / 0.22, 2))
+      Math.exp(-Math.pow((st - 9.2) / 0.22, 2)),
+      Math.exp(-Math.pow((st - 18.0) / 0.22, 2))
     );
     GeoFX.whipFlash(ctx, whip);
     GeoFX.captions(ctx, captions, t);
@@ -533,7 +567,6 @@
     earthGlobe = globeI;
     regionImg = regI;
     regionMeta = regM;
-    geoFeatures = gj?.features || [];
     globe.setTexture(earthGlobe || earthMerc);
     captions = buildCaptionsFromWords(words, 4);
     renderAt(0.5);
