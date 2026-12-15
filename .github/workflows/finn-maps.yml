@@ -11,6 +11,7 @@ on:
       - "fetch_tiles.py"
       - "render_geo.mjs"
       - "geo.json"
+      - "studio/**"
       - ".github/workflows/finn-maps.yml"
   workflow_dispatch:
 
@@ -38,23 +39,38 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install numpy scipy Pillow soundfile edge-tts
 
-      - name: Fetch satellite & bathymetry tiles
+      - name: Locate studio files and run pipeline
         run: |
+          set -e
+          if [ -f "fetch_tiles.py" ]; then
+            WORK_DIR="."
+          elif [ -f "studio/fetch_tiles.py" ]; then
+            WORK_DIR="studio"
+          else
+            FOUND_SCRIPT=$(find . -maxdepth 3 -name "fetch_tiles.py" | head -n 1)
+            if [ -z "$FOUND_SCRIPT" ]; then
+              echo "ERROR: fetch_tiles.py not found in repo. Files in repo root:"
+              ls -la
+              exit 1
+            fi
+            WORK_DIR="$(dirname "$FOUND_SCRIPT")"
+          fi
+
+          echo "Using studio directory: $WORK_DIR"
+          cd "$WORK_DIR"
+
           python3 fetch_tiles.py --region="-72,34,-122,-18" --zoom 4
-
-      - name: Generate voiceover + words.json + mix
-        run: |
           python3 mix_audio.py --script script.txt --cues cues.json --mood upbeat --out out/mix.wav
-
-      - name: Render preview strip & final MP4
-        run: |
           node render_geo.mjs --preview --duration 45 --out out/check.jpg
           node render_geo.mjs --html geo_studio.html --audio out/mix.wav --duration 45 --fps 30 --out out/final.mp4
 
       - name: Upload artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: finn-maps-output
           path: |
+            **/out/check.jpg
+            **/out/final.mp4
             out/check.jpg
             out/final.mp4
